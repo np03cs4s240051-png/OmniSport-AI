@@ -1,0 +1,15 @@
+# Python Virtual Environment & Cache
+venv/
+__pycache__/
+*.pyc
+
+# React Node Modules & Build
+node_modules/
+dist/
+
+# Heavy Video & AI Model Weights
+*.mp4
+*.avi
+*.pth
+*.pt
+*.onnx
