@@ -9,18 +9,37 @@ const PLAYERS = [
   { id: 4, name: 'Player #4 (Center Back)', team: 'Team B (Blue)', topSpeed: 27.5, distance: 9.4, passes: 55, sprints: 14, zone: 'Defensive Third' },
 ];
 
-function UploadPage({ pitchFormat, setPitchFormat, setVideoName }) {
+function UploadPage({ pitchFormat, setPitchFormat, setVideoName, setAnalysisResult }) {
   const navigate = useNavigate();
-  const [fileName, setFileName] = useState('kathmandu_futsal_match.mp4');
+  const [selectedFile, setSelectedFile] = useState(null);
   const [processing, setProcessing] = useState(false);
 
-  const handleAnalyze = () => {
+  const handleAnalyze = async () => {
+    if (!selectedFile) {
+      alert("Please click the upload box and select your .mp4 video file first!");
+      return;
+    }
     setProcessing(true);
-    setVideoName(fileName);
-    setTimeout(() => {
+    setVideoName(selectedFile.name);
+
+    const formData = new FormData();
+    formData.append("file", selectedFile);
+    formData.append("pitch_format", pitchFormat);
+
+    try {
+      const response = await fetch("http://localhost:8000/analyze", {
+        method: "POST",
+        body: formData,
+      });
+      if (!response.ok) throw new Error("Backend analysis failed");
+      const data = await response.json();
+      setAnalysisResult(data);
+      navigate("/dashboard");
+    } catch (err) {
+      alert("Could not reach FastAPI backend. Make sure uvicorn is running on port 8000.");
+    } finally {
       setProcessing(false);
-      navigate('/dashboard');
-    }, 1200);
+    }
   };
 
   return (
@@ -38,23 +57,29 @@ function UploadPage({ pitchFormat, setPitchFormat, setVideoName }) {
           <option value="5-a-side Futsal (40m × 20m)">5-a-side Futsal Court (40m × 20m)</option>
         </select>
 
-        <div className="upload-zone" onClick={() => setFileName('youth_academy_training_clip.mp4')}>
+        <label className="upload-zone" style={{ display: 'block' }}>
+          <input
+            type="file"
+            accept="video/mp4,video/*"
+            style={{ display: 'none' }}
+            onChange={(e) => setSelectedFile(e.target.files[0])}
+          />
           <Upload size={36} color="#10b981" style={{ marginBottom: '12px' }} />
-          <h3>Click to select match video file</h3>
+          <h3>Click to browse and select an .mp4 match clip</h3>
           <p style={{ color: '#9ca3af', fontSize: '0.9rem', marginTop: '6px' }}>
-            Selected file: <strong style={{ color: '#fff' }}>{fileName}</strong>
+            Selected file: <strong style={{ color: '#fff' }}>{selectedFile ? selectedFile.name : "None selected yet"}</strong>
           </p>
-        </div>
+        </label>
 
         <button className="btn btn-primary" onClick={handleAnalyze} disabled={processing}>
-          {processing ? 'Running YOLOX + ByteTrack Pipeline...' : 'Run AI Tracking Analysis →'}
+          {processing ? 'Processing Video with YOLOX + ByteTrack...' : 'Run Real AI Tracking Analysis →'}
         </button>
       </div>
     </div>
   );
 }
 
-function DashboardPage({ pitchFormat, videoName }) {
+function DashboardPage({ pitchFormat, videoName, analysisResult }) {
   const [isPlaying, setIsPlaying] = useState(true);
   const [tick, setTick] = useState(0);
 
@@ -79,12 +104,16 @@ function DashboardPage({ pitchFormat, videoName }) {
           <h3 style={{ color: '#10b981', marginTop: '4px' }}>YOLOX + ByteTrack</h3>
         </div>
         <div className="card">
-          <span style={{ color: '#9ca3af', fontSize: '0.85rem' }}>Team Possession (K-Means)</span>
-          <h3 style={{ marginTop: '4px' }}>Red 54% — 46% Blue</h3>
+          <span style={{ color: '#9ca3af', fontSize: '0.85rem' }}>Unique Athletes Tracked</span>
+          <h3 style={{ marginTop: '4px' }}>
+            {analysisResult ? `${analysisResult.players_detected} Players` : 'Red 54% — 46% Blue'}
+          </h3>
         </div>
         <div className="card">
-          <span style={{ color: '#9ca3af', fontSize: '0.85rem' }}>Completed Passes Logged</span>
-          <h3 style={{ marginTop: '4px' }}>142 Passes</h3>
+          <span style={{ color: '#9ca3af', fontSize: '0.85rem' }}>Frames Processed</span>
+          <h3 style={{ marginTop: '4px' }}>
+            {analysisResult ? `${analysisResult.frames_processed} Frames` : '142 Passes'}
+          </h3>
         </div>
       </div>
 
@@ -92,20 +121,33 @@ function DashboardPage({ pitchFormat, videoName }) {
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
             <strong>Annotated Video Feed</strong>
-            <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              style={{ background: '#1f2937', color: '#fff', border: 'none', padding: '4px 12px', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
-            >
-              {isPlaying ? <><Pause size={14} /> Pause</> : <><Play size={14} /> Play</>}
-            </button>
+            {!analysisResult?.video_url && (
+              <button
+                onClick={() => setIsPlaying(!isPlaying)}
+                style={{ background: '#1f2937', color: '#fff', border: 'none', padding: '4px 12px', borderRadius: '6px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+              >
+                {isPlaying ? <><Pause size={14} /> Pause</> : <><Play size={14} /> Play</>}
+              </button>
+            )}
           </div>
-          <div style={{ height: '300px', background: '#030712', borderRadius: '8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', border: '1px solid #374151', padding: '20px', textAlign: 'center' }}>
-            <CheckCircle2 size={40} color="#10b981" style={{ marginBottom: '10px' }} />
-            <p style={{ fontWeight: 600 }}>YOLOX Bounding Boxes Active</p>
-            <p style={{ fontSize: '0.85rem', color: '#9ca3af', marginTop: '6px' }}>
-              Tracking 10 outfield players + 1 ball at 29.4 FPS (Replay filter: Standby)
-            </p>
-          </div>
+
+          {analysisResult?.video_url ? (
+            <video
+              src={analysisResult.video_url}
+              controls
+              autoPlay
+              loop
+              style={{ width: '100%', height: '300px', borderRadius: '8px', background: '#000' }}
+            />
+          ) : (
+            <div style={{ height: '300px', background: '#030712', borderRadius: '8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', border: '1px solid #374151', padding: '20px', textAlign: 'center' }}>
+              <CheckCircle2 size={40} color="#10b981" style={{ marginBottom: '10px' }} />
+              <p style={{ fontWeight: 600 }}>Upload a match clip on Page 1 to stream real YOLOX boxes</p>
+              <p style={{ fontSize: '0.85rem', color: '#9ca3af', marginTop: '6px' }}>
+                Ready to process .mp4 clips on localhost:8000
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="card">
@@ -214,7 +256,7 @@ function HeatmapsPage() {
           </div>
         </div>
 
-                <div className="card">
+        <div className="card">
           <strong>Logged Telemetry Summary (Pandas DataFrame)</strong>
           <table>
             <thead>
@@ -245,6 +287,7 @@ function HeatmapsPage() {
 export default function App() {
   const [pitchFormat, setPitchFormat] = useState('5-a-side Futsal (40m × 20m)');
   const [videoName, setVideoName] = useState('kathmandu_futsal_match.mp4');
+  const [analysisResult, setAnalysisResult] = useState(null);
 
   return (
     <Router>
@@ -276,8 +319,8 @@ export default function App() {
 
         <main className="main-content">
           <Routes>
-            <Route path="/" element={<UploadPage pitchFormat={pitchFormat} setPitchFormat={setPitchFormat} setVideoName={setVideoName} />} />
-            <Route path="/dashboard" element={<DashboardPage pitchFormat={pitchFormat} videoName={videoName} />} />
+            <Route path="/" element={<UploadPage pitchFormat={pitchFormat} setPitchFormat={setPitchFormat} setVideoName={setVideoName} setAnalysisResult={setAnalysisResult} />} />
+            <Route path="/dashboard" element={<DashboardPage pitchFormat={pitchFormat} videoName={videoName} analysisResult={analysisResult} />} />
             <Route path="/compare" element={<ComparisonPage />} />
             <Route path="/heatmaps" element={<HeatmapsPage />} />
           </Routes>
@@ -286,5 +329,3 @@ export default function App() {
     </Router>
   );
 }
-
-

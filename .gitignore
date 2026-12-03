@@ -1,7 +1,9 @@
 # Python Virtual Environment & Cache
 venv/
+.venv/
 __pycache__/
 *.pyc
+*.egg-info/
 
 # React Node Modules & Build
 node_modules/
@@ -13,3 +15,13 @@ dist/
 *.pth
 *.pt
 *.onnx
+
+# Third-party YOLOX repo & runtime folders
+YOLOX/
+uploads/
+outputs/
+
+# Environment variables & OS files
+.env
+.DS_Store
+Thumbs.db
