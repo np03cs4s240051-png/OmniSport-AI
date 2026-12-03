@@ -1,0 +1,253 @@
+@import url('https://googleapis.com');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0b0f19;
+  color: #f1f5f9;
+  line-height: 1.5;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  width: 260px;
+  background-color: #111827;
+  border-right: 1px solid #1f2937;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 20px;
+  border-bottom: 1px solid #1f2937;
+  margin-bottom: 12px;
+}
+
+.brand h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #9ca3af;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  background-color: #1f2937;
+  color: #fff;
+}
+
+.nav-link.active {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.badge-format {
+  margin-top: auto;
+  background: #1f2937;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.badge-format strong {
+  color: #10b981;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  padding: 32px;
+  max-width: 1200px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.page-header p {
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* Cards & Grids */
+.card {
+  background-color: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Form & Buttons */
+select, .btn {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+select {
+  background-color: #1f2937;
+  color: #fff;
+  border: 1px solid #374151;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn-primary {
+  background-color: #10b981;
+  color: #064e3b;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #34d399;
+}
+
+.upload-zone {
+  border: 2px dashed #374151;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  margin: 20px 0;
+  background-color: rgba(31, 41, 55, 0.4);
+  cursor: pointer;
+}
+
+.upload-zone:hover {
+  border-color: #10b981;
+}
+
+/* Pitch Radar Canvas Styling */
+.pitch {
+  background-color: #065f46;
+  border: 2px solid #a7f3d0;
+  border-radius: 8px;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px),
+    radial-gradient(circle at center, transparent 48px, rgba(255,255,255,0.3) 49px, transparent 50px);
+  background-size: 50% 100%, 100% 100%;
+}
+
+.player-dot {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  transform: translate(-50%, -50%);
+  transition: all 0.8s ease-in-out;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+
+.team-a { background-color: #ef4444; border: 2px solid #fff; }
+.team-b { background-color: #3b82f6; border: 2px solid #fff; }
+.ball-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: #facc15;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.8s ease-in-out;
+  box-shadow: 0 0 8px #facc15;
+}
+
+/* Comparison Bars */
+.stat-row {
+  margin-bottom: 18px;
+}
+
+.stat-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.bar-track {
+  height: 10px;
+  background-color: #1f2937;
+  border-radius: 99px;
+  overflow: hidden;
+  display: flex;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid #1f2937;
+}
+
+th {
+  color: #9ca3af;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
