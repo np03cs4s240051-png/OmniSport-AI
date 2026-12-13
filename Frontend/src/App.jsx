@@ -13,70 +13,232 @@ const PLAYERS = [
   { id: 4, name: 'Player #4 (Center Back)', team: 'Team B (Blue)', topSpeed: 27.5, distance: 9.4, passes: 55, sprints: 14, zone: 'Defensive Third' },
 ];
 
+
+const SERVE_MODULES = [
+  {
+    id: 'athletic',
+    title: 'Athletic Performance & Workload',
+    subtitle: 'Automated Physical Telemetry',
+    desc: 'Measure every player’s top sprint speed (km/h), total distance covered (km), and high-intensity burst frequency directly from single-camera match footage without expensive GPS vests.',
+    stat1: '32.4 km/h',
+    label1: 'Peak Sprint Velocity',
+    stat2: '10.8 km',
+    label2: 'Avg Match Distance',
+  },
+  {
+    id: 'tactical',
+    title: 'On-Field Tactical Positioning',
+    subtitle: '2D Planar Homography Radar',
+    desc: 'Transform angled sideline smartphone or broadcast footage into a calibrated top-down 2D tactical radar across 11-a-side, 7-a-side, and 5-a-side futsal pitches.',
+    stat1: '3 Pitch Modes',
+    label1: '11v11 • 7v7 • 5v5',
+    stat2: '30 FPS',
+    label2: 'Real-Time Sync',
+  },
+  {
+    id: 'team',
+    title: 'Team Separation & Possession',
+    subtitle: 'HSV + GMM Jersey Clustering',
+    desc: 'Automatically isolate player torso colors in HSV space using Gaussian Mixture Models to separate Team A and Team B, track ball control, and log completed passes.',
+    stat1: 'Zero Manual Tags',
+    label1: 'Auto Kit Detection',
+    stat2: 'Apache 2.0',
+    label2: 'Commercial Safe AI',
+  },
+];
+
 function LandingPage({ user }) {
+  const [activeTab, setActiveTab] = useState(SERVE_MODULES[0]);
   return (
-    <div className="landing-wrapper">
-      <nav className="landing-nav">
-        <Link to="/" className="brand-logo">
-          <div className="brand-icon"><Shield size={22} color="#fff" /></div>
-          <span style={{ fontSize: '1.3rem', fontWeight: 800 }}>OmniSport AI</span>
-        </Link>
-        <div style={{ display: 'flex', gap: '12px' }}>
-          {user ? (
-            <Link to="/upload" className="btn-primary">Open Studio <ArrowRight size={18} /></Link>
-          ) : (
-            <Link to="/login" className="btn-primary">Sign In with Google <ArrowRight size={18} /></Link>
-          )}
-        </div>
-      </nav>
-
-      <section className="hero-section">
-        <div className="pill-badge">
-          <Sparkles size={15} /> Commercially Compliant Football & Futsal AI
-        </div>
-        <h1 className="hero-title">
-          Turn Raw Match Footage Into <span>Pro Tactical Intelligence</span>
-        </h1>
-        <p className="hero-subtitle">
-          Upload standard smartphone or broadcast match videos. OmniSport AI tracks every athlete, maps 2D pitch coordinates, and calculates sprint metrics across 11-a-side, 7-a-side, and 5-a-side futsal courts.
-        </p>
-
-        <div className="hero-actions">
-          <Link to={user ? "/upload" : "/login"} className="btn-primary" style={{ padding: '14px 28px', fontSize: '1.05rem' }}>
-            {user ? 'Launch Analysis Workspace' : 'Get Started Free'} <ArrowRight size={18} />
+    <div className="pro-landing">
+      {/* Top Sticky Navbar */}
+      <header className="pro-nav">
+        <div className="pro-nav-inner">
+          <Link to="/" className="brand-logo">
+            <div className="brand-icon"><Shield size={22} color="#fff" /></div>
+            <div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 800, lineHeight: 1 }}>OmniSport AI</div>
+              <div style={{ fontSize: '0.7rem', color: '#10b981', fontWeight: 700, letterSpacing: '0.08em' }}>OUR DATA. YOUR ADVANTAGE.</div>
+            </div>
           </Link>
-          <a href="#features" className="btn-secondary" style={{ padding: '14px 28px', fontSize: '1.05rem' }}>
-            Explore Architecture
-          </a>
+
+          <nav className="pro-nav-links">
+            <a href="#how-we-serve">How We Serve</a>
+            <a href="#who-we-serve">Who We Serve</a>
+            <a href="#metrics">Platform Metrics</a>
+          </nav>
+
+          <div>
+            {user ? (
+              <Link to="/upload" className="btn-primary">Open Studio <ArrowRight size={17} /></Link>
+            ) : (
+              <Link to="/login" className="btn-primary">Sign In <ArrowRight size={17} /></Link>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Split-Screen Hero with Interactive Tactical Preview */}
+      <section className="pro-hero">
+        <div>
+          <span className="pro-tagline">Computer Vision Sports Intelligence</span>
+          <h1 className="pro-hero-title">
+            The Complete Tactical Engine Generating <span>Winning Insights</span>
+          </h1>
+          <p className="pro-hero-desc">
+            OmniSport AI converts raw smartphone and broadcast football or futsal videos into verified player tracking, 2D pitch radars, and workload analytics—built for clubs, academies, and scouts.
+          </p>
+          <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+            <Link to={user ? "/upload" : "/login"} className="btn-primary" style={{ padding: '14px 28px', fontSize: '1rem' }}>
+              {user ? 'Launch Analysis Studio' : 'Access Platform with Google'} <ArrowRight size={18} />
+            </Link>
+            <a href="#how-we-serve" className="btn-secondary" style={{ padding: '14px 24px', fontSize: '1rem' }}>
+              Explore Capabilities
+            </a>
+          </div>
         </div>
 
-        <div id="features" className="feature-grid">
-          <div className="glass-card">
-            <Cpu size={28} color="#10b981" style={{ marginBottom: '14px' }} />
-            <h3 style={{ marginBottom: '8px' }}>Multi-Object AI Tracking</h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.92rem' }}>
-              Powered by Apache 2.0 computer vision models to detect players and ball trajectories without restrictive licensing.
-            </p>
+        {/* Right Side: Live Tactical Preview Card */}
+        <div className="hero-mockup-card">
+          <div className="mockup-header">
+            <span><strong>LIVE RADAR PREVIEW</strong> • 5v5 Futsal (40m × 20m)</span>
+            <span style={{ color: '#10b981', fontWeight: 700 }}>● YOLOX + GMM</span>
           </div>
-          <div className="glass-card">
-            <Radar size={28} color="#38bdf8" style={{ marginBottom: '14px' }} />
-            <h3 style={{ marginBottom: '8px' }}>2D Homography Mini-Map</h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.92rem' }}>
-              Transforms angled sideline camera feeds into a calibrated top-down tactical radar for 11v11, 7v7, and 5v5 futsal.
-            </p>
+          <div className="pitch" style={{ height: '230px' }}>
+            <div className="player-dot team-a" style={{ top: '32%', left: '28%' }}>7</div>
+            <div className="player-dot team-a" style={{ top: '65%', left: '44%' }}>10</div>
+            <div className="player-dot team-a" style={{ top: '48%', left: '18%' }}>4</div>
+            <div className="player-dot team-b" style={{ top: '36%', left: '68%' }}>9</div>
+            <div className="player-dot team-b" style={{ top: '62%', left: '58%' }}>8</div>
+            <div className="ball-dot" style={{ top: '46%', left: '51%' }} />
           </div>
-          <div className="glass-card">
-            <Activity size={28} color="#f59e0b" style={{ marginBottom: '14px' }} />
-            <h3 style={{ marginBottom: '8px' }}>Workload & Heatmaps</h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.92rem' }}>
-              Compare top sprint speeds, total distance covered, and spatial heat zones side-by-side for every player.
-            </p>
+          <div className="mockup-metrics">
+            <div className="mockup-metric-box">
+              <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#10b981' }}>31.4 km/h</div>
+              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Top Sprint</div>
+            </div>
+            <div className="mockup-metric-box">
+              <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#38bdf8' }}>54% — 46%</div>
+              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Team Possession</div>
+            </div>
+            <div className="mockup-metric-box">
+              <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#facc15' }}>Apache 2.0</div>
+              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Commercial Safe</div>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* Bold Stat Ticker Band */}
+      <section id="metrics" className="pro-stats-band">
+        <div className="pro-stats-inner">
+          <div>
+            <div className="stat-number">3 Formats</div>
+            <div className="stat-caption">11v11 • 7v7 • 5v5 Futsal</div>
+          </div>
+          <div>
+            <div className="stat-number">100%</div>
+            <div className="stat-caption">Hardware-Free Video AI</div>
+          </div>
+          <div>
+            <div className="stat-number">&lt; 15s</div>
+            <div className="stat-caption">Automated Clip Telemetry</div>
+          </div>
+          <div>
+            <div className="stat-number">Apache 2.0</div>
+            <div className="stat-caption">Commercially Compliant</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive "How We Serve" Section */}
+      <section id="how-we-serve" className="pro-section">
+        <div className="section-kicker">How We Serve</div>
+        <h2 className="section-heading">Built for Modern Match Analysis</h2>
+
+        <div className="serve-grid">
+          <div className="serve-tabs">
+            {SERVE_MODULES.map((mod) => (
+              <button
+                key={mod.id}
+                className={`serve-tab-btn ${activeTab.id === mod.id ? 'active' : ''}`}
+                onClick={() => setActiveTab(mod)}
+              >
+                <Activity size={20} color={activeTab.id === mod.id ? '#10b981' : '#64748b'} />
+                {mod.title}
+              </button>
+            ))}
+          </div>
+
+          <div className="serve-preview-panel">
+            <div>
+              <span className="pro-tagline">{activeTab.subtitle}</span>
+              <h3 style={{ fontSize: '1.65rem', fontWeight: 800, marginBottom: '14px' }}>{activeTab.title}</h3>
+              <p style={{ color: '#94a3b8', fontSize: '1rem', lineHeight: 1.7 }}>{activeTab.desc}</p>
+            </div>
+
+            <div className="grid-2" style={{ marginTop: '28px' }}>
+              <div className="mockup-metric-box" style={{ textAlign: 'left', padding: '18px' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#10b981' }}>{activeTab.stat1}</div>
+                <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>{activeTab.label1}</div>
+              </div>
+              <div className="mockup-metric-box" style={{ textAlign: 'left', padding: '18px' }}>
+                <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#38bdf8' }}>{activeTab.stat2}</div>
+                <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>{activeTab.label2}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* "Who We Serve" Section */}
+      <section id="who-we-serve" className="pro-section" style={{ paddingTop: '0' }}>
+        <div className="section-kicker">Who We Serve</div>
+        <h2 className="section-heading">Pro-Grade Data Across Every Level</h2>
+
+        <div className="audience-grid">
+          <div className="audience-card">
+            <Users size={30} color="#10b981" style={{ marginBottom: '16px' }} />
+            <h3 style={{ fontSize: '1.25rem', marginBottom: '10px' }}>Football & Futsal Clubs</h3>
+            <p style={{ color: '#94a3b8', fontSize: '0.94rem', marginBottom: '20px' }}>
+              Analyze match shape, team possession, and high-intensity sprint workloads without purchasing expensive wearable GPS pods.
+            </p>
+            <Link to={user ? "/upload" : "/login"} style={{ color: '#10b981', fontWeight: 700, textDecoration: 'none' }}>
+              Access Now →
+            </Link>
+          </div>
+
+          <div className="audience-card">
+            <Radar size={30} color="#38bdf8" style={{ marginBottom: '16px' }} />
+            <h3 style={{ fontSize: '1.25rem', marginBottom: '10px' }}>Youth Academies</h3>
+            <p style={{ color: '#94a3b8', fontSize: '0.94rem', marginBottom: '20px' }}>
+              Track player development across 7-a-side and 11-a-side formats with side-by-side athletic benchmarks and heatmaps.
+            </p>
+            <Link to={user ? "/upload" : "/login"} style={{ color: '#38bdf8', fontWeight: 700, textDecoration: 'none' }}>
+              Access Now →
+            </Link>
+          </div>
+
+          <div className="audience-card">
+            <Cpu size={30} color="#f59e0b" style={{ marginBottom: '16px' }} />
+                        <h3 style={{ fontSize: '1.25rem', marginBottom: '10px' }}>Scouts & Analysts</h3>
+            <p style={{ color: '#94a3b8', fontSize: '0.94rem', marginBottom: '20px' }}>
+              Upload raw tournament footage from any phone or sideline camera and export structured telemetry reports in seconds.
+            </p>
+            <Link to={user ? "/upload" : "/login"} style={{ color: '#f59e0b', fontWeight: 700, textDecoration: 'none' }}>
+              Access Now →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <footer className="pro-footer">
+        © 2026 OmniSport AI • Commercially Compliant Sports Computer Vision Platform
+      </footer>
     </div>
   );
 }
+
 
 function LoginPage({ setUser }) {
   const navigate = useNavigate();

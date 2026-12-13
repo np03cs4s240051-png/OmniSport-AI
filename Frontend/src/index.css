@@ -406,3 +406,255 @@ select {
 table { width: 100%; border-collapse: collapse; margin-top: 12px; }
 th, td { text-align: left; padding: 13px; border-bottom: 1px solid var(--border-subtle); }
 th { color: var(--text-secondary); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ==================== PRO SPORTS-TECH LANDING (TRACKING FOOTBALL INSPIRED) ==================== */
+.pro-landing {
+  min-height: 100vh;
+  background-color: #060911;
+  color: #f8fafc;
+}
+
+.pro-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(6, 9, 17, 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.pro-nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pro-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.pro-nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.pro-nav-links a:hover {
+  color: #10b981;
+}
+
+/* Split Hero Section */
+.pro-hero {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px 32px 64px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.pro-tagline {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #10b981;
+  margin-bottom: 16px;
+}
+
+.pro-hero-title {
+  font-size: 3.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+
+.pro-hero-title span {
+  color: #10b981;
+}
+
+.pro-hero-desc {
+  font-size: 1.08rem;
+  color: #94a3b8;
+  margin-bottom: 32px;
+  max-width: 560px;
+}
+
+/* Live Interactive Hero Radar Card */
+.hero-mockup-card {
+  background: linear-gradient(145deg, #0f172a, #090d16);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(16, 185, 129, 0.12);
+}
+
+.mockup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  margin-bottom: 16px;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.mockup-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.mockup-metric-box {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+/* Bold Stat Counter Bar (Like Tracking Football's Numbers Grid) */
+.pro-stats-band {
+  background: #0b1120;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 44px 32px;
+}
+
+.pro-stats-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #10b981;
+  line-height: 1.1;
+}
+
+.stat-caption {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+
+/* Interactive "How We Serve" Module Switcher */
+.pro-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 80px 32px;
+}
+
+.section-kicker {
+  color: #10b981;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.section-heading {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 36px;
+}
+
+.serve-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+.serve-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.serve-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.serve-tab-btn:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #fff;
+}
+
+.serve-tab-btn.active {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.9));
+  border-color: #10b981;
+  color: #fff;
+}
+
+.serve-preview-panel {
+  background: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Who We Serve Audience Cards */
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.audience-card {
+  background: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 16px;
+  padding: 32px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.audience-card:hover {
+  transform: translateY(-5px);
+  border-color: #10b981;
+}
+
+.pro-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 36px 32px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.88rem;
+}
